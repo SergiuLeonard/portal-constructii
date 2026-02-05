@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 11% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 11% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 11% 15%;
+    --primary: 217 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 162 100% 40%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 17% 95%;
+    --muted-foreground: 210 7% 46%;
+    --accent: 270 66% 46%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 354 70% 54%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 14% 89%;
+    --input: 210 14% 89%;
+    --ring: 217 100% 50%;
+    --radius: 0.75rem;
+    
+    /* Custom colors for construction portal */
+    --blue-electric: #0066FF;
+    --green-mint: #00CC99;
+    --orange-coral: #FF6B35;
+    --violet-tech: #7B2CBF;
+    --yellow-warning: #FFC107;
+    --red-error: #DC3545;
+    --gray-neutral: #6C757D;
+    --gray-light: #F8F9FA;
+    --gray-dark: #212529;
+  }
+
+  .dark {
+    --background: 210 11% 15%;
+    --foreground: 0 0% 98%;
+    --card: 210 11% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 210 11% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 162 100% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 11% 20%;
+    --muted-foreground: 210 7% 65%;
+    --accent: 270 66% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 354 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 11% 25%;
+    --input: 210 11% 25%;
+    --ring: 217 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+@layer components {
+  .gradient-hero {
+    background: linear-gradient(135deg, 
+      var(--blue-electric) 0%, 
+      var(--green-mint) 33%, 
+      var(--orange-coral) 66%, 
+      var(--violet-tech) 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+  
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 100% 50%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  }
+  
+  .icon-hover {
+    @apply transition-transform duration-300;
+  }
+  
+  .icon-hover:hover {
+    transform: rotate(15deg) scale(1.1);
+  }
+  
+  .link-underline {
+    @apply relative;
+  }
+  
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-current transition-all duration-300;
+  }
+  
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+  
+  .section-alt {
+    @apply bg-[#F8F9FA] dark:bg-[#1a1d21];
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--blue-electric), var(--violet-tech));
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+}
