@@ -2,12 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTheme } from '@/components/ThemeProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+
 import {
   Sheet,
   SheetContent,
@@ -18,7 +13,6 @@ import {
   Search,
   Sun,
   Moon,
-  ChevronDown,
   HardHat,
   FileText,
   ClipboardCheck,
@@ -68,14 +62,16 @@ export function Header({ activeSection, scrollToSection }: HeaderProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-md'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-white/20 ${
+          isScrolled
+            ? 'bg-white/80 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.08)]'
+            : 'bg-white/60 backdrop-blur-sm'
+        }`}
+      >
+        {/* Gradient subtil în spatele headerului */}
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-transparent to-purple-50/50 pointer-events-none" />
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Logo */}
           <button
             onClick={() => scrollToSection('home')}
@@ -97,34 +93,25 @@ export function Header({ activeSection, scrollToSection }: HeaderProps) {
             </div>
           </button>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation - FĂRĂ DROPDOWN, direct link */}
           <nav className="hidden lg:flex items-center gap-1">
-            {navItems.map((item) => (
-              <DropdownMenu key={item.id}>
-                <DropdownMenuTrigger asChild>
-                  <button
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                    key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 cubic-bezier(0.4, 0, 0.2, 1) flex items-center gap-1 ${
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
                       activeSection === item.id
-                        ? 'text-[#0066FF] bg-blue-50 dark:bg-blue-900/20'
-                        : 'text-gray-700 dark:text-gray-300 hover:text-[#0066FF] hover:bg-gray-100 dark:hover:bg-gray-800'
+                        ? 'text-blue-600 bg-gradient-to-r from-blue-50 to-cyan-50 shadow-[0_0_15px_rgba(59,130,246,0.25)] border border-blue-100'
+                        : 'text-gray-600 hover:text-blue-600 hover:bg-white/60 hover:shadow-[0_0_10px_rgba(59,130,246,0.1)]'
                     }`}
                   >
-                    {item.label}
-                    <ChevronDown className="w-3 h-3 opacity-50" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="start"
-                  className="w-56 animate-in fade-in-0 zoom-in-95 duration-200"
-                >
-                  <DropdownMenuItem onClick={() => scrollToSection(item.id)}>
-                    <item.icon className="w-4 h-4 mr-2" />
-                    Vezi secțiunea {item.label}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ))}
+                  <Icon className="w-4 h-4" />
+                  {item.label}
+                </button>
+              );
+            })}
           </nav>
 
           {/* Right side actions */}
@@ -159,13 +146,13 @@ export function Header({ activeSection, scrollToSection }: HeaderProps) {
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              className="text-gray-600 dark:text-gray-400"
+              className={`transition-all duration-300 ${
+                resolvedTheme === 'dark' 
+                  ? 'text-yellow-400 hover:text-yellow-300' 
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
+              }`}
             >
-              {resolvedTheme === 'dark' ? (
-                <Sun className="w-5 h-5" />
-              ) : (
-                <Moon className="w-5 h-5" />
-              )}
+              {resolvedTheme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </Button>
 
             {/* Mobile menu */}
@@ -194,17 +181,14 @@ export function Header({ activeSection, scrollToSection }: HeaderProps) {
                   <nav className="flex flex-col gap-2">
                     {navItems.map((item) => (
                       <button
-                        key={item.id}
-                        onClick={() => {
-                          scrollToSection(item.id);
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className={`flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors ${
-                          activeSection === item.id
-                            ? 'bg-blue-50 dark:bg-blue-900/20 text-[#0066FF]'
-                            : 'hover:bg-gray-100 dark:hover:bg-gray-800'
-                        }`}
-                      >
+                          key={item.id}
+                          onClick={() => scrollToSection(item.id)}
+                          className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
+                            activeSection === item.id
+                              ? 'text-blue-600 bg-gradient-to-r from-blue-50 to-cyan-50 shadow-[0_0_15px_rgba(59,130,246,0.25)] border border-blue-100'
+                              : 'text-gray-600 hover:text-blue-600 hover:bg-white/60 hover:shadow-[0_0_10px_rgba(59,130,246,0.1)]'
+                          }`}
+                        >
                         <item.icon className="w-5 h-5" />
                         {item.label}
                       </button>
@@ -235,7 +219,7 @@ export function Header({ activeSection, scrollToSection }: HeaderProps) {
             </Sheet>
           </div>
         </div>
-      </div>
+      
     </header>
   );
 }
